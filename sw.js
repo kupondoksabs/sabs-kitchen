@@ -1,4 +1,4 @@
-const CACHE = 'sabs-kitchen-v1'; // naikkan versi (v2, v3...) setiap kali update file
+const CACHE = 'sabs-kitchen-v2'; // naikkan versi (v2, v3...) setiap kali update file
 const ASSETS = [
   './',
   './index.html',
