@@ -1,0 +1,37 @@
+<!-- 1) Tempel di dalam <head> index.html -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16804c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- 2) Tempel sebelum </body> index.html -->
+<button id="btnInstall" style="display:none;position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 18px;border:0;border-radius:24px;background:#16804c;color:#fff;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3)">Instal Aplikasi</button>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js')
+        .then(function (r) { console.log('SW terdaftar, scope:', r.scope); })
+        .catch(function (e) { console.error('SW gagal:', e); });
+    });
+  }
+
+  var deferredPrompt = null;
+  var btn = document.getElementById('btnInstall');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    btn.style.display = 'block';
+  });
+  btn.addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () {
+      deferredPrompt = null;
+      btn.style.display = 'none';
+    });
+  });
+  window.addEventListener('appinstalled', function () { btn.style.display = 'none'; });
+</script>

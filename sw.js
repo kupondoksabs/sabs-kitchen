@@ -1,38 +1,58 @@
-/* SABS Kitchen - service worker. Naikkan nomor VERSI setiap kali file aplikasi diperbarui. */
-const VERSI = 'sabs-v1';
-const SHELL = ['./', 'index.html', 'config.js', 'pwa-shim.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
-const NO_CACHE = /(^|\.)script\.google\.com$|(^|\.)script\.googleusercontent\.com$|(^|\.)drive\.google\.com$|(^|\.)googleusercontent\.com$/;
+const CACHE = 'sabs-kitchen-v1'; // naikkan versi (v2, v3...) setiap kali update file
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
+];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSI).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(ASSETS.map((u) => cache.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSI).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET') return;
-  const u = new URL(r.url);
-  if (NO_CACHE.test(u.hostname)) return;
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // API/CDN luar tidak di-cache
 
-  // Halaman: ambil versi terbaru dulu, cadangan dari cache bila offline
-  if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => {
-      const cp = res.clone();
-      caches.open(VERSI).then(c => c.put('index.html', cp));
-      return res;
-    }).catch(() => caches.match('index.html').then(m => m || caches.match('./'))));
+  // Halaman: network dulu, kalau offline pakai cache
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
     return;
   }
 
-  // Aset lain (termasuk Chart.js, SheetJS, font): pakai cache, perbarui di latar belakang
-  e.respondWith(caches.match(r).then(hit => {
-    const net = fetch(r).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(VERSI).then(c => c.put(r, cp)); }
-      return res;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+  // File lain: cache dulu, lalu network
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      return cached || fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
 });
