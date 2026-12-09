@@ -28,3 +28,8 @@ Backend tetap Google Apps Script + Google Sheets. Tampilan (Index.html) dihostin
 - URL Web App bersifat publik, tetapi semua data dilindungi login (token sesi 6 jam, batas 5 kali salah login).
 - Jika akun Google Workspace Anda melarang akses "Anyone", minta admin domain mengizinkannya, atau gunakan akun Gmail biasa untuk proyek ini.
 - Aplikasi memerlukan internet; saat offline hanya tampilan yang terbuka, data tidak dapat dimuat.
+
+## Pembaruan performa & perbaikan (v3)
+- **index.html**: Chart.js kini dimuat (penyebab error `Chart is not defined`); xlsx dimuat hanya saat fitur Excel dipakai; cache baca 45 detik di sisi klien; halaman Belanja default 30 hari terakhir.
+- **Performa.gs** (file baru di Apps Script, letakkan di bawah Code.gs): cache hasil baca di server, dibuang otomatis saat ada perubahan data. Setelah ditempel: Deploy → Kelola deployment → Versi baru.
+- **sw.js** naik ke `sabs-kitchen-v3`: pustaka CDN di-cache, file lokal tampil seketika.
