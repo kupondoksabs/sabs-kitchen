@@ -1,0 +1,12 @@
+{
+  "name": "sabs-kitchen",
+  "private": true,
+  "scripts": {
+    "test:backend": "node tests/backend.test.js",
+    "test:ui": "EXTRA=ui-fitur.js node tests/smoke.js",
+    "test": "npm run test:backend && npm run test:ui",
+    "build:backend": "node tools/build-backend.js",
+    "build:appsscript": "node tools/build-apps-script.js"
+  },
+  "devDependencies": { "playwright": "^1.45.0" }
+}

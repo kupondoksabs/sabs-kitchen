@@ -1,0 +1,82 @@
+/* ===== 60-mobile.css : tampilan & animasi HP (dimuat paling akhir) ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* ---- tombol sekunder & tab: tetap terlihat di dalam kartu (warna kartu = warna tombol sebelumnya) ---- */
+.btn.o{background:var(--tile2);border:1px solid var(--ol);color:var(--tx)}
+.card .tabs button,.card .tilebtn{background:var(--tile2)}
+
+/* ---- skeleton pemuatan (semua layar) ---- */
+.sk{height:84px;border-radius:22px;margin-bottom:12px;background:linear-gradient(100deg,var(--sc) 30%,color-mix(in srgb,var(--sc) 72%,var(--tx) 14%) 50%,var(--sc) 70%);background-size:220% 100%;animation:shim 1.25s linear infinite}
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.skg .sk{margin:0}
+@keyframes shim{to{background-position:-220% 0}}
+
+/* ---- snackbar & dialog ---- */
+#snack{border-radius:16px;box-shadow:0 8px 24px #0006;animation:snIn .28s var(--ease)}
+@keyframes snIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
+.modal{animation:fadeIn .2s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---- transisi halaman: elemen naik berurutan ---- */
+#main.pgin{animation:none}
+#main.pgin>*{animation:rise .42s var(--ease) both}
+#main.pgin>*:nth-child(2){animation-delay:.04s}#main.pgin>*:nth-child(3){animation-delay:.08s}#main.pgin>*:nth-child(4){animation-delay:.12s}
+#main.pgin>*:nth-child(5){animation-delay:.16s}#main.pgin>*:nth-child(n+6){animation-delay:.2s}
+#main.pgin .grid>.stat{animation:rise .46s var(--ease) both}
+#main.pgin .grid>.stat:nth-child(2){animation-delay:.04s}#main.pgin .grid>.stat:nth-child(3){animation-delay:.08s}#main.pgin .grid>.stat:nth-child(4){animation-delay:.12s}
+#main.pgin .grid>.stat:nth-child(5){animation-delay:.16s}#main.pgin .grid>.stat:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar i{transition:width .7s var(--ease)}
+
+@media(max-width:800px){
+ /* header: judul + lonceng + avatar (tombol tema ada di menu “Lainnya”) */
+ .top{margin:0 -12px 12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+ .top h2{font-size:1.15em;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hx,.tgl{display:none!important}
+ .top .ib{width:42px;height:42px;flex:none}
+
+ /* kartu & statistik: 2 kolom rapat */
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .stat{padding:14px 14px 12px}
+ .stat span{font-size:.78em;display:block;line-height:1.25}
+ .stat b{font-size:1.1em;line-height:1.3;overflow-wrap:anywhere}
+ .card{padding:14px;border-radius:22px;margin-bottom:12px}
+ .g2{grid-template-columns:minmax(0,1fr)}
+ canvas{max-width:100%}
+
+ /* isian: dua kolom, tanggal tidak terpotong */
+ .row>*{min-width:calc(50% - 8px)}
+ .row>.btn{min-width:0;flex:1 1 auto}
+ input[type=date],input[type=month]{width:100%;min-width:0;height:46px;-webkit-appearance:none;appearance:none;padding-right:8px}
+ select{height:46px}
+ label{margin-top:10px}
+
+ /* bar bawah: permukaan sendiri + bayangan + pudar di belakangnya */
+ .bnav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));isolation:isolate}
+ .bnav::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 40%,transparent);pointer-events:none;z-index:-1}
+ .pillnav{background:var(--sf);border:1px solid var(--ol);box-shadow:0 10px 28px #0006,0 2px 6px #0003}
+ .pillnav button{flex:1 1 0;padding:0 4px;gap:0;transition:flex-grow .38s var(--ease),background .25s,color .25s}
+ .pillnav button.active{flex:2.8 1 0;padding:0 10px;gap:8px}
+ .pillnav button span{display:inline!important;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s var(--ease),opacity .2s}
+ .pillnav button.active span{max-width:90px;opacity:1}
+ .pillnav button svg{flex:none;transition:transform .3s var(--ease)}
+ .pillnav button.active svg{transform:scale(1.08)}
+ .fabm{background:var(--p);color:var(--onp);box-shadow:0 10px 24px #0007;transition:transform .15s var(--ease)}
+ .fabm:active{transform:scale(.92)}
+ #snack{bottom:calc(100px + env(safe-area-inset-bottom))}
+ .card .row>.btn.o{min-height:40px}
+ /* tabel mode kartu: tidak pernah lebih lebar dari layar; tombol Aksi boleh turun baris */
+ table.rt,table.rt tbody{display:block;width:100%}
+ table.rt td{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+ table.rt td[data-l="Aksi"]{justify-content:flex-start;gap:6px}
+ table.rt td[data-l="Aksi"]::before{display:none}
+ .tw{overflow-x:hidden}
+ main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .pillnav{padding:5px;gap:2px}
+ .pillnav button{height:46px}
+ .pillnav button.active{flex:3.5 1 0;padding:0 8px;gap:6px}
+ .pillnav button span{font-size:12px}
+ .fabm{width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){.sk,#snack,.modal,#main.pgin>*,#main.pgin .grid>.stat,.bar i,.pillnav button,.pillnav button span{animation:none!important;transition:none!important}}

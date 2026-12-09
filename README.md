@@ -1,35 +1,42 @@
-# SABS Kitchen – PWA lewat GitHub Pages
+# SABS Kitchen
 
-Backend tetap Google Apps Script + Google Sheets. Tampilan (Index.html) dihosting di GitHub Pages dan bisa dipasang di HP seperti aplikasi.
+Aplikasi dapur (belanja, stok FEFO, menu/resep, keuangan, laporan) — PWA di GitHub Pages + backend Google Apps Script.
 
-## A. Backend (Apps Script)
-1. Buka proyek Apps Script → tempel isi `Api.gs` ke `Code.gs` (di atas blok "Keamanan (v2.4)").
-2. **Deploy → Deployment baru → Jenis: Aplikasi web**
-   - Jalankan sebagai: **Saya**
-   - Yang memiliki akses: **Siapa saja (Anyone)**
-3. Setujui izin, lalu salin URL yang berakhiran `/exec`.
-4. Setiap kali Code.gs diubah: **Deploy → Kelola deployment → ✏️ → Versi baru → Deploy** (URL tetap sama).
+## Struktur
+```
+index.html            kerangka halaman (memuat css/ dan js/)
+css/  js/             modul tampilan (urut nomor = urut muat)
+sw.js  pwa-shim.js  config.js  manifest.json   PWA (service worker, jembatan ke Apps Script, alamat API)
+backend/Code.gs       (salin Code.gs Anda ke sini HANYA untuk menjalankan uji dengan kode asli)
+backend/01..06-*.gs   fitur backend baru (dasar, arsip, nota, prakiraan, notifikasi, PDF)
+tools/                build-backend.js -> dist/Fitur.gs · build-apps-script.js -> dist/Index.html
+tests/                backend.test.js (logika server) · smoke.js + ui-fitur.js (UI, Playwright) · shot.js (tangkapan layar HP: node tests/shot.js kas out.png gelap 360)
+```
 
-## B. Frontend (GitHub)
-1. Buat repositori baru (mis. `sabs-kitchen`). Upload **semua isi folder ini** (termasuk folder `icons`).
-2. Salin Index.html lama Anda ke repositori dengan nama **`index.html`** (huruf kecil), lalu edit sesuai `head-snippet.html`:
-   hapus baris `<meta name="viewport" …>` lama dan tempel blok snippet di dalam `<head>`.
-3. Buka `config.js`, isi URL `/exec` dari langkah A.3.
-4. **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`** → Save.
-5. Tunggu ±1 menit; alamat: `https://<username>.github.io/<repo>/`
+## Pasang backend (sekali)
+1. Apps Script → buka proyek yang sudah berisi `Code.gs`.
+2. Tambah file baru, nama bebas (mis. `Fitur`), tempel isi **`dist/Fitur.gs`** (atau tempel 01–06 berurutan). **Harus di bawah `Code.gs`.**
+3. Jalankan menu **SABS Kitchen → Setup** sekali (membuat sheet `Arsip_*` dan pengaturan baru).
+4. Deploy → Kelola deployment → **Versi baru**.
+5. Di aplikasi: **Pengaturan → Otomasi** → isi email/Telegram, kunci API (untuk baca nota), lalu **Pasang jadwal otomatis** (Google akan meminta izin kirim email).
 
-## C. Pasang di HP
-- Android (Chrome): ⋮ → **Instal aplikasi / Tambahkan ke layar utama**
-- iPhone (Safari): Bagikan → **Tambah ke Layar Utama**
+## Pasang frontend
+Unggah isi folder ini (tanpa `backend/`, `tests/`, `tools/`, `dist/`) ke repo GitHub Pages. Naikkan `V`/`CACHE` di `sw.js` setiap rilis. Versi Apps Script (HtmlService): `node tools/build-apps-script.js`, tempel `dist/Index.html`.
 
-## Catatan
-- `Index.html` yang sama tetap bisa dibuka dari Apps Script; `pwa-shim.js` otomatis tidak aktif di sana.
-- Setelah memperbarui file di GitHub, naikkan `VERSI` di `sw.js` (mis. `sabs-v2`) agar HP mengambil versi baru.
-- URL Web App bersifat publik, tetapi semua data dilindungi login (token sesi 6 jam, batas 5 kali salah login).
-- Jika akun Google Workspace Anda melarang akses "Anyone", minta admin domain mengizinkannya, atau gunakan akun Gmail biasa untuk proyek ini.
-- Aplikasi memerlukan internet; saat offline hanya tampilan yang terbuka, data tidak dapat dimuat.
+## Fitur baru
+| Fitur | Cara kerja |
+|---|---|
+| **Mode offline** | Catat belanja, barang keluar, uang masuk, opname, cek dapur, jadwal tetap bisa saat tanpa sinyal: disimpan di perangkat (IndexedDB), dikirim otomatis saat online. Tiap permintaan membawa ID unik (`cid`) sehingga server tidak menggandakan walau terkirim ulang. Foto Dokumentasi/Cek butuh online. |
+| **Tutup buku / arsip** | Pengaturan → Arsip Data. Memindahkan data lama ke sheet `Arsip_*`; stok, sisa batch kedaluwarsa & saldo kas diverifikasi identik lebih dulu, cadangan dibuat otomatis. Pangkas log otomatis tiap tanggal 1. |
+| **Baca foto nota** | Form Catat Belanja → foto nota → “Baca isi nota dari foto”. Memakai API Claude (berbayar, kunci disimpan di Script Properties). Hasil hanya mengisi formulir. |
+| **Laporan PDF** | Laporan → “Unduh PDF resmi” (dibuat server; ber-nomor & kode dokumen). |
+| **Prakiraan belanja** | Analisis → Prakiraan Belanja: dari jadwal menu × resep, laju pemakaian 30 hari, stok layak pakai & stok minimum; bisa jadi draft belanja atau disalin ke WhatsApp. |
+| **Notifikasi** | Email + Telegram: ringkasan harian 06.00, pengingat cek pagi 10.00, kendala dapur seketika. |
+| **Lainnya** | Chart.js/xlsx diperbaiki; cache baca di klien & server; sesi bertahan 5,5 jam di perangkat; SW meng-cache pustaka CDN. |
 
-## Pembaruan performa & perbaikan (v3)
-- **index.html**: Chart.js kini dimuat (penyebab error `Chart is not defined`); xlsx dimuat hanya saat fitur Excel dipakai; cache baca 45 detik di sisi klien; halaman Belanja default 30 hari terakhir.
-- **Performa.gs** (file baru di Apps Script, letakkan di bawah Code.gs): cache hasil baca di server, dibuang otomatis saat ada perubahan data. Setelah ditempel: Deploy → Kelola deployment → Versi baru.
-- **sw.js** naik ke `sabs-kitchen-v3`: pustaka CDN di-cache, file lokal tampil seketika.
+## Uji
+```
+npm install            # hanya untuk uji UI (playwright)
+npm test
+```
+`tests/backend.test.js` memakai salinan inti `Code.gs` (`tests/fixtures/core-min.gs`); jika `backend/Code.gs` ada, uji berjalan terhadap kode asli Anda — **disarankan dijalankan sekali sebelum tutup buku pertama**.

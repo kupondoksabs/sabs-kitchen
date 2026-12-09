@@ -1,6 +1,6 @@
-const CACHE = 'sabs-kitchen-v4'; // naikkan versi (v4, v5...) setiap kali update file
-const V = '?v=5';
-const CSS = ['00-base', '10-tampilan', '20-edit', '30-kelola', '40-app', '50-fitur'].map((n) => './css/' + n + '.css' + V);
+const CACHE = 'sabs-kitchen-v5'; // naikkan versi (v4, v5...) setiap kali update file
+const V = '?v=6';
+const CSS = ['00-base', '10-tampilan', '20-edit', '30-kelola', '40-app', '50-fitur', '60-mobile'].map((n) => './css/' + n + '.css' + V);
 const JS = ['00-libs', '10-core', '20-tambahan', '30-edit', '40-kelola', '50-app', '60-fitur', '90-pwa'].map((n) => './js/' + n + '.js' + V);
 const ASSETS = ['./', './index.html', './config.js', './pwa-shim.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'].concat(CSS, JS);
 // Pustaka CDN versi tetap: cukup di-cache selamanya (Chart.js, xlsx, font)
