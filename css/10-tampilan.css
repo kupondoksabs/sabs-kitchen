@@ -1,0 +1,9 @@
+sampai </script>) lalu tempel di Index.html tepat SEBELUM </body>. -->
+<style>
+.tgl{position:relative;width:62px;height:32px;flex:none;cursor:pointer;display:inline-block;margin:0}.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:var(--sc);border:1px solid var(--ol);border-radius:20px;transition:.2s}
+.tgl i::before{content:'\2600';position:absolute;left:3px;top:2px;width:26px;height:26px;border-radius:50%;background:var(--p);color:var(--onp);display:flex;align-items:center;justify-content:center;transition:.2s;font-size:15px}
+.tgl input:checked+i::before{transform:translateX(30px);content:'\263E'}
+.hx{display:flex;gap:6px;align-items:center}
+.rp{text-align:right}
+@media(max-width:800px){#hp{display:none}.tgl{width:54px}.tgl input:checked+i::before{transform:translateX(22px)}}

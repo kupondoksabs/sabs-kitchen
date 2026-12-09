@@ -1,0 +1,8 @@
+#qpill{position:fixed;left:16px;bottom:16px;z-index:60;background:#37474F;color:#fff;border-radius:22px;padding:9px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 18px #0004;cursor:pointer;display:none}
+#qpill.bad{background:#C62828}#qpill.on{background:#E65100}
+@media(max-width:800px){#qpill{bottom:calc(92px + env(safe-area-inset-bottom));left:12px}}
+.ocrbox{margin:8px 0}.ocrbox .warn{margin-top:8px}
+.qrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ol)}
+.qrow:last-child{border-bottom:0}
+.kv td{padding:4px 8px}
+@media print{#qpill{display:none!important}}

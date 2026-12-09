@@ -1,0 +1,122 @@
+:root{--tile2:color-mix(in srgb,var(--sc) 82%,var(--tx) 10%)}
+body{font-family:Inter,Roboto,Arial,sans-serif;transition:background .2s,color .2s}
+html,body{overscroll-behavior-y:contain}
+
+/* ---- menu kiri: tile melayang ---- */
+aside{top:14px;left:14px;bottom:14px;height:auto;border-radius:28px;background:var(--sc);padding:16px 12px}
+aside h1{font-weight:800;font-size:1.1em}
+main{margin-left:calc(var(--sw) + 28px)}
+.nav{border-radius:26px;margin:2px 0}
+.nav.on{background:var(--pc);color:var(--p);font-weight:700}
+.nav:hover{background:var(--tile2)}.nav.on:hover{background:var(--pc)}
+.ngrp{font-size:11px;font-weight:700;color:var(--mu);padding:14px 14px 4px;white-space:nowrap}
+body.col .ngrp{display:none}
+
+/* ---- bar judul ---- */
+.top{background:var(--bg);border-bottom:0;margin:0 -22px 16px;padding:12px 22px}
+.top h2{font-weight:700;font-size:1.4em}
+.ib{background:var(--sc)}
+
+/* ---- kartu, tombol, isian ---- */
+.card,.stat{background:var(--sc);border:0;border-radius:26px}
+.card .card,.modal .card{background:var(--sf)}
+.stat b{font-weight:800;letter-spacing:-.5px}
+.btn{border-radius:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.o{background:var(--sc);border:0;color:var(--tx)}
+.btn.w{background:#FBD9D6;color:#8c1d18}
+input,select,textarea{border-radius:14px;border:1px solid var(--ol)}
+.tabs button{border:0;background:var(--sc);border-radius:22px;padding:9px 16px;font-weight:600}
+.tabs button.on{background:var(--pc);color:var(--p);font-weight:700}
+.bulk{border-radius:18px}
+.chip{font-weight:700}
+.modal>div{border-radius:28px}
+.warn{border-radius:16px}.warn.er{background:#FFCDD2;color:#8e1c1c}
+.xbtns{display:grid;gap:10px}
+.tilebtn{display:flex;align-items:center;gap:12px;width:100%;background:var(--sc);color:var(--tx);border:0;border-radius:22px;padding:16px;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.tilebtn.bad{color:#C62828}
+.tilebtn svg{flex:none}
+.notice-i{padding:12px 14px;background:var(--pc);color:var(--p);border-radius:16px;margin-bottom:14px;font-size:.9em;font-weight:600}
+#main.pgin{animation:pgin .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* ---- kartu tugas / cek ---- */
+.tcard{background:var(--sc);border-radius:26px;padding:16px;margin-bottom:12px}
+.tcard .thd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tcard .row{margin-top:12px}
+.tcard .row>.btn{flex:1}
+.lrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ol);font-size:.95em}
+.lrow:last-child{border-bottom:0}
+.seg{display:flex;gap:6px;flex-shrink:0}
+.seg label{display:flex;align-items:center;gap:4px;margin:0;color:var(--tx);padding:6px 10px;border-radius:14px;background:var(--tile2);font-weight:600;font-size:12px;cursor:pointer}
+.seg label:has(input:checked){background:#C8E6C9;color:#1B5E20}
+.seg label.bad:has(input:checked){background:#FFCDD2;color:#8e1c1c}
+.seg input{width:auto;margin:0}
+
+/* ---- tombol Hari ini ---- */
+.qd{display:flex;gap:6px;margin-top:6px}
+
+/* ---- kamera & dokumentasi ---- */
+.camf{grid-column:1/-1}
+.camrow{display:flex;gap:8px;flex-wrap:wrap}
+.camb{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;padding:11px 18px;cursor:pointer;font-weight:700;font-size:14px;margin:0;color:var(--onp);background:var(--p)}
+.camb.sec{background:var(--tile2);color:var(--tx)}
+.camb input{display:none}
+.camprev{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.camth{position:relative;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--tile2)}
+.camth img{width:100%;height:100%;object-fit:cover;display:block}
+.camth button{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer;font-size:12px;line-height:1}
+.phgrid{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.phgrid img{width:88px;height:88px;object-fit:cover;border-radius:14px;display:block;background:var(--tile2);cursor:zoom-in}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.dcard{background:var(--sc);border-radius:22px;overflow:hidden}
+.dcard>a{display:grid;place-items:center;aspect-ratio:4/3;background:var(--tile2);color:var(--mu);text-decoration:none}
+.dcard img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.dmeta{padding:12px 14px}
+
+/* ---- lightbox, tarik-segarkan, geser-kembali ---- */
+#lb{position:fixed;inset:0;z-index:100;background:#000d;display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow:hidden}
+#lb.show{display:flex;animation:lbIn .18s ease-out}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transition:transform .2s;touch-action:none}
+#lb img.z{transform:scale(2.3)}
+#lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border:0;border-radius:50%;background:#fff3;color:#fff;font-size:18px;cursor:pointer}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+#ptr{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--sc);color:var(--p);box-shadow:0 8px 24px #0003;display:grid;place-items:center;z-index:70;transform:translateY(-90px);opacity:0;pointer-events:none}
+#ptr.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bk{position:fixed;left:0;top:50%;width:44px;height:44px;border-radius:50%;background:var(--sc);color:var(--p);box-shadow:0 8px 24px #0003;display:grid;place-items:center;z-index:70;transform:translate(-60px,-50%);opacity:0;pointer-events:none}
+
+/* ---- bar bawah (HP) ---- */
+.bnav{display:none}
+@media(max-width:800px){
+ body,body.col{--sw:0px;font-size:15px}
+ aside{display:none!important}
+ main{margin-left:0;padding:0 12px calc(110px + env(safe-area-inset-bottom))}
+ .top{margin:0 -12px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;gap:8px}
+ .top h2{font-size:1.2em}
+ #hq,#hr,#hp,#cb,main .btn.fab{display:none!important}
+ input,select,textarea{font-size:16px}
+ .btn{min-height:44px}.btn.sm{min-height:36px}
+ .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;gap:10px;align-items:center;transition:transform .25s ease}
+ .bnav.hide{transform:translateY(calc(100% + 28px))}
+ body.modal-open .bnav{display:none!important}
+ .pillnav{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:var(--sc);border-radius:34px;padding:7px;box-shadow:0 8px 24px #0003}
+ .pillnav button{flex:1 1 0;min-width:0;height:48px;border:0;background:transparent;color:var(--mu);border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+ .pillnav button span{display:none}
+ .pillnav button.active{flex:0 0 auto;padding:0 16px;background:var(--pc);color:var(--p)}
+ .pillnav button.active span{display:inline}
+ .fabm{width:62px;height:62px;border-radius:50%;border:0;background:var(--sc);color:var(--p);box-shadow:0 8px 24px #0003;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+ #snack{bottom:calc(96px + env(safe-area-inset-bottom))}
+ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ input,textarea,select,#rep,#rep *{-webkit-user-select:text;user-select:text}
+ button:active,.tilebtn:active,.fabm:active,.camb:active{transform:scale(.96);transition:transform .08s}
+ .modal{align-items:flex-end;padding:0}
+ .modal>div{width:100%;max-height:94vh;border-radius:28px 28px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+ .modal>div::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--tile2);margin:-6px auto 14px}
+ @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+ table.rt tr{background:var(--sf);border-radius:18px;padding:6px 10px}
+ .dgrid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .phgrid img{width:112px;height:112px}.camth{width:104px;height:104px}
+ .row>*{min-width:100px}
+}
+@media(prefers-reduced-motion:reduce){#main.pgin,.modal>div{animation:none!important}}
+@media print{.bnav,#lb,#ptr,#bk{display:none!important}}

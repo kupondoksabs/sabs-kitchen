@@ -1,0 +1,3 @@
+.ed{cursor:pointer;border-bottom:1px dotted var(--mu);display:inline-block;min-width:26px;padding:1px 3px;border-radius:4px}
+.ed:hover{background:var(--pc)}.ed.ok{background:#C8E6C9;color:#1B5E20}.ed.err{background:#FFCDD2;color:#8e1c1c}
+.ed input,.ed select{padding:4px 6px;font-size:.95em;min-width:90px;border-radius:8px}
