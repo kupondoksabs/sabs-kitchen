@@ -1,0 +1,31 @@
+/* 70-polish.css: perbaikan UI/UX & animasi (dimuat terakhir) */
+aside{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}aside .nav{flex-shrink:0}
+#main{max-width:1440px;margin:0 auto}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.btn,.ib,.nav,.tilebtn,.stat,.dcard,.sw{transition:translate .2s,box-shadow .2s,background .2s,scale .12s}
+.btn:active,.ib:active,.nav:active{scale:.95}
+@media(hover:hover){
+ .btn:hover,.ib:hover,.sw:hover{translate:0 -2px;box-shadow:0 5px 14px #0002}
+ .stat:hover,.dcard:hover{translate:0 -4px;box-shadow:0 10px 24px #0002}
+ table.dt tbody tr:hover{background:color-mix(in srgb,var(--pc) 45%,transparent)}
+ .nav:hover svg{animation:wig .45s}
+}
+@keyframes wig{30%{rotate:-14deg}65%{rotate:10deg}}
+@media(min-width:801px){
+ .tw{max-height:72vh;overflow:auto}
+ table.dt thead th{position:sticky;top:0;background:var(--sc);z-index:2}
+ .modal>div{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+ #qpill{left:calc(var(--sw) + 40px)}
+}
+@keyframes pop{from{opacity:0;scale:.9;translate:0 20px}}
+@media(max-width:800px){
+ table.rt tbody tr{content-visibility:auto;contain-intrinsic-size:auto 280px}
+ .ed{min-height:30px;min-width:44px}
+}
+.btn.busy{pointer-events:none;opacity:.75}
+.btn.busy::after{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+body.quiet #main.pgin>*,body.quiet #main.pgin .grid>.stat{animation:none!important}
+#btnInstall{position:fixed;right:16px;top:74px;z-index:55;box-shadow:0 6px 18px #0004}
+.fx{position:fixed;z-index:120;pointer-events:none;font-size:24px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;transition:none!important}}
+@media print{#btnInstall,.fx{display:none!important}.tw{max-height:none!important}}
